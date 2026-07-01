@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Beautiful Memories ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffd6e0,#ffc3a0);
+
+background-size:400% 400%;
+
+animation:bg 15s ease infinite;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+
+50%{background-position:100% 50%;}
+
+100%{background-position:0% 50%;}
+
+}
+
+.container{
+
+text-align:center;
+
+width:100%;
+
+position:relative;
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:65px;
+
+color:white;
+
+margin-bottom:30px;
+
+text-shadow:0 0 20px rgba(255,255,255,.8);
+
+}
+
+.frame{
+
+width:420px;
+
+height:520px;
+
+margin:auto;
+
+background:white;
+
+padding:15px;
+
+border-radius:20px;
+
+box-shadow:0 0 40px rgba(255,255,255,.5);
+
+animation:popup 1.2s;
+
+}
+
+@keyframes popup{
+
+0%{
+
+transform:scale(.5);
+
+opacity:0;
+
+}
+
+100%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+img{
+
+width:100%;
+
+height:380px;
+
+object-fit:cover;
+
+border-radius:15px;
+
+transition:1s;
+
+}
+
+.caption{
+
+margin-top:20px;
+
+font-size:24px;
+
+font-weight:600;
+
+color:#ff3f6c;
+
+min-height:60px;
+
+}
+
+button{
+
+margin-top:30px;
+
+padding:15px 35px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff3f6c;
+
+color:white;
+
+cursor:pointer;
+
+display:none;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#ff1f5a;
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-50px;
+
+font-size:28px;
+
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0) scale(0);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.5);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Our Beautiful Memories ❤️</h1>
+
+<div class="frame">
+
+<img id="photo" src="images/photo1.jpg">
+
+<div class="caption" id="caption">
+
+The day my world became more beautiful ❤️
+
+</div>
+
+</div>
+
+<button id="nextBtn" onclick="nextPage()">
+
+One Last Surprise 🎁
+
+</button>
+
+</div>
+
+<script>
+
+const photos=[
+
+"images/photo1.jpg",
+
+"images/photo2.jpg",
+
+"images/photo3.jpg",
+
+"images/photo4.jpg"
+
+];
+
+const captions=[
+
+"The day my world became more beautiful ❤️",
+
+"Every smile of yours is my happiness 💖",
+
+"My favorite place is beside you 🥰",
+
+"Forever my Princess 👑❤️"
+
+];
+
+let index=0;
+
+const image=document.getElementById("photo");
+
+const caption=document.getElementById("caption");
+
+function changePhoto(){
+
+index++;
+
+if(index<photos.length){
+
+image.style.opacity=0;
+
+setTimeout(()=>{
+
+image.src=photos[index];
+
+caption.innerHTML=captions[index];
+
+image.style.opacity=1;
+
+},700);
+
+}else{
+
+document.getElementById("nextBtn").style.display="inline-block";
+
+}
+
+}
+
+setInterval(changePhoto,5000);
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+heart.style.fontSize=(18+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+}
+
+setInterval(createHeart,300);
+
+
+
+function nextPage(){
+
+window.location.href="surprise.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff6b81,#ff9a9e,#fad0c4,#a18cd1);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+z-index:2;
+}
+
+.letter{
+width:750px;
+max-width:90%;
+background:white;
+border-radius:20px;
+padding:40px;
+box-shadow:0 0 40px rgba(0,0,0,.25);
+position:relative;
+overflow:hidden;
+animation:popup 1.2s ease;
+}
+
+@keyframes popup{
+0%{
+transform:scale(.5);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:58px;
+text-align:center;
+color:#ff3f6c;
+margin-bottom:20px;
+}
+
+#line{
+width:120px;
+height:4px;
+background:#ff3f6c;
+margin:auto;
+border-radius:50px;
+margin-bottom:25px;
+}
+
+#text{
+font-size:22px;
+line-height:38px;
+color:#444;
+white-space:pre-wrap;
+min-height:280px;
+}
+
+.signature{
+margin-top:35px;
+text-align:right;
+font-family:'Great Vibes',cursive;
+font-size:38px;
+color:#ff3f6c;
+opacity:0;
+transition:1s;
+}
+
+button{
+position:absolute;
+right:30px;
+bottom:25px;
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:#ff3f6c;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff1f5a;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(0);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.6);
+opacity:0;
+}
+
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:.2;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="letter">
+
+<h1>For My Beautiful Princess ❤️</h1>
+
+<div id="line"></div>
+
+<div id="text"></div>
+
+<div class="signature" id="sign">
+
+Forever Yours ❤️
+
+</div>
+
+<button onclick="nextPage()">
+
+Our Memories →
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const message = `My Dearest Love ❤️,
+
+Happy Birthday to the most beautiful girl in my life.
+
+Every day with you is the happiest day of my life.
+
+Your smile is my sunshine.
+Your voice is my favorite melody.
+Your happiness is my biggest dream.
+
+Thank you for always loving me.
+
+I promise to stay beside you,
+support you,
+respect you,
+and love you forever.
+
+May all your dreams come true.
+
+HAPPY BIRTHDAY CHIKUU ❤️
+
+I Love You Forever ❤️
+
+`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < message.length){
+
+document.getElementById("text").innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,40);
+
+}else{
+
+document.getElementById("sign").style.opacity="1";
+
+}
+
+}
+
+window.onload = typeWriter;
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},8000);
+
+}
+
+setInterval(createHeart,300);
+
+
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+star.style.animationDelay=Math.random()*2+"s";
+
+document.body.appendChild(star);
+
+}
+
+
+
+function nextPage(){
+
+window.location.href="memories.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
